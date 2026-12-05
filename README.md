@@ -2,7 +2,7 @@
 
 Trabalho prático de **Linguagens Formais e Autômatos** (UFJF), **Tema 4**: implementação de um código para minimização de estados de um AFD, aplicando o algoritmo apresentado em sala (Aula 07) e usando o framework disponibilizado pelo professor.
 
-**Integrantes:** Guilherme Gonçalves Perissé, João Victor Nicácio Siva, Letícia Quitão Costa
+**Integrantes:** Guilherme Gonçalves Perissé, João Victor Nicácio Silva, Letícia Quintão Costa
 
 ## O que o projeto faz
 

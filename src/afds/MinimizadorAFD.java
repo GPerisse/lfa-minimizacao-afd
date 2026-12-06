@@ -3,15 +3,8 @@ package afds;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Minimizacao de estados de um AFD (algoritmo da Aula 07).
- *
- * Parte 1: copiar o AFD do framework para tabelas simples e validar a entrada.
- * O AFD original nunca e alterado: so usamos seus getters.
- */
 public class MinimizadorAFD {
 
-    // Copia de trabalho do AFD, em tabelas simples.
     private final List<String> nomes = new ArrayList<String>();      // nomes.get(i) = nome do estado i
     private final List<Character> simbolos = new ArrayList<Character>(); // simbolos.get(k) = k-esimo simbolo
     private int[][] delta;      // delta[i][k] = indice do destino de i com o simbolo k, ou -1
@@ -19,10 +12,7 @@ public class MinimizadorAFD {
     private int inicial;        // indice do estado inicial
     private final List<String> removidos = new ArrayList<String>(); // inalcancaveis removidos
     private String estadoMorto;
-    /**
-     * Carrega e valida o AFD. Lanca IllegalArgumentException se a entrada
-     * for invalida (ex.: nao deterministica).
-     */
+
     public MinimizadorAFD(AFD afd) {
         if (afd == null) {
             throw new IllegalArgumentException("AFD nulo");
@@ -119,13 +109,7 @@ public class MinimizadorAFD {
         }
     }
 
-        // ---- Parte 2: pre-requisitos (b) e (c) do professor ----
 
-    /**
-     * Deixa o AFD pronto para a minimizacao: remove os estados inalcancaveis
-     * a partir do inicial e, se a funcao programa for parcial, completa
-     * com um estado nao final (o "d" do slide).
-     */
     public void prepararEntrada() {
         removerInalcancaveis();
         completarFuncao();
@@ -141,7 +125,7 @@ public class MinimizadorAFD {
         return estadoMorto;
     }
 
-    // Pre-requisito (b): nao pode haver estados inatingiveis a partir do inicial.
+    //  nao pode haver estados inatingiveis a partir do inicial.
     private void removerInalcancaveis() {
         int n = nomes.size();
         int m = simbolos.size();
@@ -202,7 +186,7 @@ public class MinimizadorAFD {
         inicial = novoIndice[inicial];
     }
 
-    // Pre-requisito (c): a funcao programa deve ser total.
+    // a funcao programa deve ser total.
     private void completarFuncao() {
         int n = nomes.size();
         int m = simbolos.size();
@@ -245,7 +229,7 @@ public class MinimizadorAFD {
         ehFinal = novoFinal;
         estadoMorto = nome;
     }
-        // ---- Parte 3: tabela de pares (passos a e b do professor) ----
+        // tabela de pares (passos a e b do professor) ----
 
     // Um par de estados {qi,qj}, com i > j: uma celula da tabela do slide.
     private static class Par {
@@ -267,13 +251,13 @@ public class MinimizadorAFD {
     // pares[i][j] so existe para j < i (meia tabela, como no slide).
     private Par[][] pares;
 
-    /** Passos (a) e (b): monta a tabela de pares e marca os pares final x nao-final. */
+    /** monta a tabela de pares e marca os pares final x nao-final. */
     public void montarTabela() {
         construirTabelaDePares();
         marcarTriviais();
     }
 
-    // Passo (a): uma celula para cada par de estados distintos.
+    // uma celula para cada par de estados distintos.
     private void construirTabelaDePares() {
         int n = nomes.size();
         pares = new Par[n][];
@@ -285,7 +269,7 @@ public class MinimizadorAFD {
         }
     }
 
-    // Passo (b): par (final x nao-final) e trivialmente nao equivalente.
+    // par (final x nao-final) e trivialmente nao equivalente.
     private void marcarTriviais() {
         for (int i = 0; i < pares.length; i++) {
             for (int j = 0; j < i; j++) {
@@ -321,7 +305,7 @@ public class MinimizadorAFD {
         return sb.toString();
     }
 
-        // ---- Parte 4: marcacao dos pares nao equivalentes (passo c do professor) ----
+        //  marcacao dos pares nao equivalentes (passo c do professor) ----
 
     private boolean verbose; // se true, imprime o passo a passo no estilo do slide
 
@@ -346,10 +330,6 @@ public class MinimizadorAFD {
         return (a > b) ? pares[a][b] : pares[b][a];
     }
 
-    /**
-     * Passo (c): marca os pares nao equivalentes, usando listas de dependencia.
-     * Precisa rodar depois de montarTabela().
-     */
     public void marcarNaoEquivalentes() {
         int m = simbolos.size();
         // De baixo para cima (a ordem nao muda o resultado final).
@@ -409,16 +389,11 @@ public class MinimizadorAFD {
         }
         return equivalentes;
     }
-        // ---- Parte 5: unificar os estados equivalentes e devolver o AFD (passo d do professor) ----
+        // unificar os estados equivalentes e devolver o AFD (passo d do professor) ----
 
     // Separador usado para nomear estados unificados (como no slide: q2,q3).
     private static final String SEPARADOR = ",";
 
-    /**
-     * Executa o algoritmo e devolve o AFD minimizado (um AFD novo do framework).
-     * O AFD original nao e alterado. Depois da chamada, as tabelas internas
-     * deste objeto passam a descrever o AFD minimizado.
-     */
     public AFD minimizar() {
         prepararEntrada();
         montarTabela();
@@ -433,7 +408,7 @@ public class MinimizadorAFD {
         return construirAFD();
     }
 
-    // Passo (d): une os estados equivalentes. Depois dele a tabela de pares nao vale mais.
+    // une os estados equivalentes. Depois dele a tabela de pares nao vale mais.
     private void unificar() {
         int n = nomes.size();
         int m = simbolos.size();
@@ -536,7 +511,7 @@ public class MinimizadorAFD {
         return new AFD(conjuntoSimbolos, conjuntoEstados, funcaoPrograma,
                 new Estado(nomes.get(inicial)), conjuntoFinais);
     }
-        // ---- Parte 6: excluir os estados inuteis (passo e do professor) ----
+        //excluir os estados inuteis (passo e do professor) ----
 
     private final List<String> inuteisRemovidos = new ArrayList<String>(); // inuteis removidos no passo (e)
 
@@ -545,7 +520,7 @@ public class MinimizadorAFD {
         return new ArrayList<String>(inuteisRemovidos);
     }
 
-    // Passo (e): estado inutil e aquele do qual nao se alcanca nenhum estado final.
+    // estado inutil e aquele do qual nao se alcanca nenhum estado final.
     private void excluirInuteis() {
         int n = nomes.size();
         int m = simbolos.size();

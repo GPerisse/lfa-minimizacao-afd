@@ -60,7 +60,7 @@ Os passos 1 a 3 são suficientes para avaliar o trabalho. Os outros programas, d
 
 ## Atalho no Windows: `demo.bat`
 
-Na pasta raiz há o arquivo `demo.bat`, um **menu opcional** para quem usa Windows. Dê dois cliques nele (ou digite `demo.bat` no terminal, na pasta raiz) e escolha uma opção pelo número:
+Para abrir, no terminal aberto na pasta raiz, digite `.\demo.bat` (no PowerShell) ou `demo.bat` (no cmd). Escolha uma opção pelo número:
 
 | Opção | O que faz |
 |---|---|
